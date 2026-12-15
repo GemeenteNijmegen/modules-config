@@ -4,6 +4,8 @@
 
 ### ConfigTable <a name="ConfigTable" id="@gemeentenijmegen/config.ConfigTable"></a>
 
+- *Implements:* constructs.IConstruct, constructs.IDependable
+
 #### Initializers <a name="Initializers" id="@gemeentenijmegen/config.ConfigTable.Initializer"></a>
 
 ```typescript

@@ -6,7 +6,11 @@ var __getOwnPropNames = Object.getOwnPropertyNames;
 var __getProtoOf = Object.getPrototypeOf;
 var __hasOwnProp = Object.prototype.hasOwnProperty;
 var __commonJS = (cb, mod) => function __require() {
-  return mod || (0, cb[__getOwnPropNames(cb)[0]])((mod = { exports: {} }).exports, mod), mod.exports;
+  try {
+    return mod || (0, cb[__getOwnPropNames(cb)[0]])((mod = { exports: {} }).exports, mod), mod.exports;
+  } catch (e) {
+    throw mod = 0, e;
+  }
 };
 var __export = (target, all) => {
   for (var name in all)
@@ -417,6 +421,8 @@ module.exports = __toCommonJS(fillTable_lambda_exports);
 var import_client_dynamodb = require("@aws-sdk/client-dynamodb");
 var import_utils = __toESM(require_lib());
 var Config = class {
+  values;
+  provider;
   constructor(provider) {
     if (!provider) {
       if (!process.env.APP_CONFIG_TABLENAME) {
@@ -525,6 +531,8 @@ var DynamoDbConfigProvider = class {
     this.tableName = tableName;
     this.client = client ?? new import_client_dynamodb.DynamoDBClient();
   }
+  tableName;
+  client;
   async get(key) {
     const input = new import_client_dynamodb.GetItemCommand({
       TableName: this.tableName,
