@@ -7,6 +7,7 @@
   "scripts": {
     "build": "projen build",
     "bump": "projen bump",
+    "bump:releasable-commits": "projen bump:releasable-commits",
     "bundle": "projen bundle",
     "bundle:Construct/lambda/fillTable.lambda": "projen bundle:Construct/lambda/fillTable.lambda",
     "bundle:Construct/lambda/fillTable.lambda:watch": "projen bundle:Construct/lambda/fillTable.lambda:watch",
@@ -37,39 +38,39 @@
     "organization": false
   },
   "devDependencies": {
-    "@gemeentenijmegen/projen-project-type": "^1.12.5",
+    "@gemeentenijmegen/projen-project-type": "^1.16.7",
     "@stylistic/eslint-plugin": "^2",
-    "@types/jest": "^30.0.0",
-    "@types/node": "^24.12.2",
+    "@types/jest": "^30",
+    "@types/node": "ts6.0",
     "@typescript-eslint/eslint-plugin": "^8",
     "@typescript-eslint/parser": "^8",
     "aws-cdk-lib": "2.233.0",
-    "commit-and-tag-version": "^12",
-    "constructs": "10.5.1",
-    "esbuild": "^0.28.0",
+    "commit-and-tag-version": "^13",
+    "constructs": "10.8.1",
+    "esbuild": "^0.28.2",
     "eslint": "^9",
-    "eslint-import-resolver-typescript": "^4.4.4",
+    "eslint-import-resolver-typescript": "^4.4.6",
     "eslint-plugin-import": "^2.32.0",
-    "jest": "^30.3.0",
-    "jest-junit": "^16",
+    "jest": "^30",
+    "jest-junit": "^17",
     "jsii": "~5.9.0",
-    "jsii-diff": "^1.128.0",
+    "jsii-diff": "^1.143.0",
     "jsii-docgen": "^10.5.0",
-    "jsii-pacmak": "^1.128.0",
+    "jsii-pacmak": "^1.143.0",
     "jsii-rosetta": "~5.9.0",
-    "projen": "^0.99.27",
-    "ts-jest": "^29.4.9",
+    "projen": "^0.105.35",
+    "ts-jest": "^29",
     "ts-node": "^10.9.2",
-    "typescript": "^5.9.3"
+    "typescript": "~6.0.0"
   },
   "peerDependencies": {
     "aws-cdk-lib": "^2.233.0",
-    "constructs": "^10.5.1"
+    "constructs": "^10.8.1"
   },
   "dependencies": {
-    "@aws-sdk/client-dynamodb": "^3.1033.0",
+    "@aws-sdk/client-dynamodb": "^3.1190.0",
     "@gemeentenijmegen/utils": "^0.0.38",
-    "@types/aws-lambda": "^8.10.161"
+    "@types/aws-lambda": "^8.10.165"
   },
   "bundledDependencies": [
     "@aws-sdk/client-dynamodb",
@@ -79,8 +80,15 @@
   "keywords": [
     "cdk"
   ],
+  "devEngines": {
+    "packageManager": {
+      "name": "npm",
+      "onFail": "ignore"
+    }
+  },
   "main": "lib/index.js",
   "license": "EUPL-1.2",
+  "stability": "stable",
   "publishConfig": {
     "access": "public"
   },
@@ -125,20 +133,17 @@
       "^.+\\.[t]sx?$": [
         "ts-jest",
         {
-          "tsconfig": "tsconfig.dev.json"
+          "tsconfig": "test/tsconfig.json"
         }
       ]
     }
   },
   "types": "lib/index.d.ts",
-  "stability": "stable",
   "jsii": {
     "outdir": "dist",
     "targets": {},
-    "tsc": {
-      "outDir": "lib",
-      "rootDir": "src"
-    }
+    "tsconfig": "tsconfig.json",
+    "validateTsconfig": "strict"
   },
   "exports": {
     "./construct": {

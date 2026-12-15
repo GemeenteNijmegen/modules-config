@@ -3,6 +3,7 @@ const project = new GemeenteNijmegenCdkLib({
   repositoryUrl: 'git://github.com/GemeenteNijmegen/modules-config',
   author: 'Gemeente Nijmegen',
   authorAddress: 'gemeente@nijmegen.nl',
+  constructsVersion: '10.8.1',
   defaultReleaseBranch: 'main',
   cdkVersion: '2.233.0',
   devDeps: [
@@ -13,10 +14,6 @@ const project = new GemeenteNijmegenCdkLib({
     '@types/aws-lambda',
     '@aws-sdk/client-dynamodb',
     '@gemeentenijmegen/utils',
-  ],
-  peerDeps: [
-    'aws-cdk-lib',
-    'constructs',
   ],
   name: '@gemeentenijmegen/config',
   projenrcTs: true,
